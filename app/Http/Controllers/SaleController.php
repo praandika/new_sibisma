@@ -961,4 +961,15 @@ class SaleController extends Controller
             'lastPlus','dataPlus','vsPlus'
         ));
     }
+
+    // API for Unit Sale by Date Range
+    public function sendUnitSales($start, $end){
+        $data = Sale::join('stocks','sales.stock_id','stocks.id')
+            ->join('spks','sales.spk','spks.spk_no')
+            ->join('manpowers','spks.manpower_id','manpowers.id')
+            ->whereBetween('sale_date',[$start, $end])
+            ->select('*','sales.id as id_sale','manpowers.name as salesman','sales.phone as salesphone')->get();
+        return response()->json($data);
+    }
+
 }
