@@ -50,4 +50,4 @@ Route::get('/zhisabout', [AboutController::class, 'sendAbout']);
 Route::get('/zhisbanner', [BannerController::class, 'sendBanner']);
 Route::get('/zhisavailable/{model}', [StockController::class, 'sendAvailable']);
 Route::get('/zhisavailablecolor/{model}', [StockController::class, 'sendAvailableColor']);
-Route::get('/zhisunitsales/{start}/{end}', [SaleController::class, 'sendUnitSales']);
+Route::get('/zhisunitsales/{start}/{end}/{dealer?}', [SaleController::class, 'sendUnitSales']);

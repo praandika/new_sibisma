@@ -16,6 +16,7 @@ use App\Models\Spk;
 use App\Models\StockHistory;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class SaleController extends Controller
 {
@@ -963,12 +964,77 @@ class SaleController extends Controller
     }
 
     // API for Unit Sale by Date Range
-    public function sendUnitSales($start, $end){
-        $data = Sale::join('stocks','sales.stock_id','stocks.id')
+    public function sendUnitSales($start, $end, $dealer = null){
+        if ($dealer == null) {
+            $did = null;
+            $data = Sale::join('stocks','sales.stock_id','stocks.id')
+            ->join('dealers','stocks.dealer_id','dealers.id')
             ->join('spks','sales.spk','spks.spk_no')
             ->join('manpowers','spks.manpower_id','manpowers.id')
+            ->join('units','stocks.unit_id','units.id')
+            ->join('colors','units.color_id','colors.id')
+            ->join('leasings','sales.leasing_id','leasings.id')
             ->whereBetween('sale_date',[$start, $end])
-            ->select('*','sales.id as id_sale','manpowers.name as salesman','sales.phone as salesphone')->get();
+            ->select(
+                'dealers.dealer_code as dealer_code',
+                'dealers.dealer_name as dealer_name',
+                'sales.sale_date as sale_date',
+                'nik',
+                'customer_name',
+                'sales.phone as phone',
+                'sales.address as address',
+                DB::raw('UPPER(sales.frame_no) as frame_no'),
+                DB::raw('UPPER(sales.engine_no) as engine_no'),
+                'spks.spk_no as spk_no',
+                'spks.downpayment as downpayment',
+                'spks.discount as discount',
+                'manpowers.name as salesman',
+                'spks.payment_method as payment_method',
+                'manpowers.position as position',
+                'units.model_name as model_name',
+                'units.category as category',
+                'units.year_mc as year_mc',
+                'colors.color_name as color_name',
+                'colors.color_faktur as color_faktur',
+                'leasings.leasing_code as leasing_code',
+                'leasings.leasing_name as leasing_name',
+            )->get();
+        } else {
+            $did = Dealer::where('dealer_code',$dealer)->sum('id');
+            $data = Sale::join('stocks','sales.stock_id','stocks.id')
+            ->join('dealers','stocks.dealer_id','dealers.id')
+            ->join('spks','sales.spk','spks.spk_no')
+            ->join('manpowers','spks.manpower_id','manpowers.id')
+            ->join('units','stocks.unit_id','units.id')
+            ->join('colors','units.color_id','colors.id')
+            ->join('leasings','sales.leasing_id','leasings.id')
+            ->whereBetween('sale_date',[$start, $end])
+            ->where('stocks.dealer_id', $did)
+            ->select(
+                'dealers.dealer_code as dealer_code',
+                'dealers.dealer_name as dealer_name',
+                'sales.sale_date as sale_date',
+                'nik',
+                'customer_name',
+                'sales.phone as phone',
+                'sales.address as address',
+                DB::raw('UPPER(sales.frame_no) as frame_no'),
+                DB::raw('UPPER(sales.engine_no) as engine_no'),
+                'spks.spk_no as spk_no',
+                'spks.downpayment as downpayment',
+                'spks.discount as discount',
+                'manpowers.name as salesman',
+                'spks.payment_method as payment_method',
+                'manpowers.position as position',
+                'units.model_name as model_name',
+                'units.category as category',
+                'units.year_mc as year_mc',
+                'colors.color_name as color_name',
+                'colors.color_faktur as color_faktur',
+                'leasings.leasing_code as leasing_code',
+                'leasings.leasing_name as leasing_name',)->get();
+        } 
+        
         return response()->json($data);
     }
 
