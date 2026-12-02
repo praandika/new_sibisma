@@ -23,6 +23,7 @@
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Discount</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Payment</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Salesman</th>
+            <th style="color: white; background-color: #0f5abc; font-weight: bold;">Position</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Description</th>
         </tr>
     </thead>
@@ -52,11 +53,12 @@
             <td>Rp {{ number_format($o->discount, 0, ',','.') }}</td>
             <td>Rp {{ number_format($o->payment, 0, ',','.') }}</td>
             <td>{{ $o->manpower->name }}</td>
+            <td>{{ $o->manpower->position }}</td>
             <td>{{ $o->description }}</td>
         </tr>
         @empty
         <tr>
-            <td colspan="22" style="text-align: center;">No data available</td>
+            <td colspan="23" style="text-align: center;">No data available</td>
         </tr>
         @endforelse
     </tbody>
