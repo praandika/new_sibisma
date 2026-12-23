@@ -66,8 +66,12 @@ class ReportExport implements FromView
             if ($dc == 'group') {
                 return view('export.sale_simple',[
                     'data' => Sale::join('stocks','sales.stock_id','stocks.id')
+                    ->join('spks','sales.spk','spks.spk_no')
+                    ->join('manpowers','spks.manpower_id','manpowers.id')
+                    ->join('units','stocks.unit_id','units.id')
                     ->whereBetween('sales.sale_date', [$this->start, $this->end])
-                    ->orderBy('sales.sale_date','asc')->get()
+                    ->orderBy('sales.sale_date','asc')
+                    ->select('*','manpowers.name as salesman','sales.address as sale_address','sales.phone as sale_phone')->get()
                 ]);
             } else {
                 if (Auth::user()->crud == 'simple') {
