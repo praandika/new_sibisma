@@ -10,6 +10,7 @@
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Color</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Year MC</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Customer Name</th>
+            <th style="color: white; background-color: #0f5abc; font-weight: bold;">KTP</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Phone</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Address</th>
             <th style="color: white; background-color: #0f5abc; font-weight: bold;">Shipment Address</th>
@@ -33,6 +34,7 @@
             <td>{{ $o->stock->unit->color->color_name }}</td>
             <td>{{ $o->stock->unit->year_mc }}</td>
             <td>{{ $o->customer_name }}</td>
+            <td>{{ $o->nik }}</td>
             <td>{{ $o->sale_phone }}</td>
             <td>{{ $o->sale_address }}</td>
             <td>{{ $o->address_shipment }}</td>
@@ -45,7 +47,7 @@
         </tr>
         @empty
         <tr>
-            <td colspan="18" style="text-align: center;">No data available</td>
+            <td colspan="19" style="text-align: center;">No data available</td>
         </tr>
         @endforelse
     </tbody>
